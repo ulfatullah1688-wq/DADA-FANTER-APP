@@ -29,33 +29,34 @@
   "alternateName":"DADA FANTER Official AI Creative Studio",
   "url":"https://ulfatullah1688-wq.github.io/DADA-FANTER-APP/"
 }
+</script>
 
-/* Premium loading screen: hide after page assets finish loading.
-   A fallback prevents the loader from remaining visible indefinitely. */
+<script>
+/* Fast loader: hide shortly after the page structure is ready.
+   It does not wait for every image or external asset to finish loading. */
 (function () {
-  var loader = document.getElementById("df-loader");
-  if (!loader) return;
+  function startLoaderTimer() {
+    var loader = document.getElementById("df-loader");
+    if (!loader) return;
 
-  var hasHidden = false;
-
-  function hideLoader() {
-    if (hasHidden) return;
-    hasHidden = true;
     window.setTimeout(function () {
       loader.classList.add("df-loader-hidden");
       loader.setAttribute("aria-hidden", "true");
-    }, 1100);
+    }, 1400);
+
+    /* Safety fallback: never keep the overlay on screen beyond 2 seconds. */
+    window.setTimeout(function () {
+      loader.classList.add("df-loader-hidden");
+      loader.setAttribute("aria-hidden", "true");
+    }, 1900);
   }
 
-  if (document.readyState === "complete") {
-    hideLoader();
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", startLoaderTimer, { once: true });
   } else {
-    window.addEventListener("load", hideLoader, { once: true });
+    startLoaderTimer();
   }
-
-  window.setTimeout(hideLoader, 4000);
 })();
-
 </script>
 
 <style>
@@ -552,7 +553,7 @@ footer p {
     #080D18;
   opacity:1;
   visibility:visible;
-  transition:opacity .55s ease, visibility .55s ease;
+  transition:opacity .25s ease, visibility .25s ease;
 }
 #df-loader.df-loader-hidden {
   opacity:0;
@@ -935,17 +936,4 @@ document.addEventListener("click", function(event) {
 });
 
 document.addEventListener("keydown", function(event) {
-  if (event.key === "Escape") {
-    closeMenu();
-  }
-});
-
-window.addEventListener("resize", function() {
-  if (window.innerWidth > 760) {
-    closeMenu();
-  }
-});
-</script>
-
-</body>
-  </html>
+  if (event.key === "Esc
