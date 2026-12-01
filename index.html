@@ -623,11 +623,95 @@ footer p {
   }
 }
 
+
+
+/* Premium floating back-to-top control */
+#df-top-button {
+  position:fixed;
+  right:18px;
+  bottom:20px;
+  z-index:900;
+  width:48px;
+  height:48px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border:1px solid rgba(232,189,98,.65);
+  border-radius:50%;
+  background:linear-gradient(145deg,#12233A,#080D18);
+  color:var(--gold);
+  font-size:23px;
+  font-weight:bold;
+  box-shadow:0 6px 24px rgba(0,0,0,.35),0 0 18px rgba(0,217,255,.12);
+  cursor:pointer;
+  opacity:0;
+  visibility:hidden;
+  transform:translateY(10px);
+  transition:opacity .25s ease,transform .25s ease,visibility .25s ease,border-color .25s ease;
+}
+#df-top-button.df-top-visible {
+  opacity:1;
+  visibility:visible;
+  transform:translateY(0);
+}
+#df-top-button:hover {
+  border-color:var(--cyan);
+  box-shadow:0 7px 26px rgba(0,180,255,.2);
+}
+#df-top-button:focus-visible {
+  outline:2px solid var(--cyan);
+  outline-offset:4px;
+}
+@media(prefers-reduced-motion:reduce) {
+  #df-top-button { transition:none; }
+}
+
+
+/* Premium page progress indicator */
+#df-scroll-progress {
+  position:fixed;
+  top:0;
+  left:0;
+  width:0%;
+  height:3px;
+  z-index:10001;
+  background:linear-gradient(90deg,var(--cyan),var(--gold));
+  box-shadow:0 0 10px rgba(0,217,255,.45);
+  pointer-events:none;
+}
+
+/* Gentle section reveal; content remains visible if JavaScript is unavailable */
+.df-reveal {
+  transition:opacity .55s ease,transform .55s ease;
+}
+.df-reveal.df-in-view {
+  animation:df-reveal-in .65s ease both;
+}
+@keyframes df-reveal-in {
+  from { opacity:.25; transform:translateY(18px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+/* Current section indicator in the navigation */
+.menu a.df-active-link,
+.footer-links a.df-active-link {
+  color:var(--gold);
+}
+.menu a.df-active-link:not(.nav-download) {
+  text-shadow:0 0 12px rgba(232,189,98,.28);
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .df-reveal { transition:none; }
+  .df-reveal.df-in-view { animation:none; }
+}
+
 </style>
 </head>
 
 <body>
 
+<div id="df-scroll-progress" aria-hidden="true"></div>
 
 <!-- DADA FANTER Premium Loading Screen -->
 <div id="df-loader" role="status" aria-live="polite" aria-label="Loading DADA FANTER">
@@ -856,89 +940,4 @@ footer p {
         <a class="btn btn-outline"
            href="privacy-policy.html">
           PRIVACY POLICY
-        </a>
-
-        <a class="btn btn-primary"
-           href="https://github.com/ulfatullah1688-wq/DADA-FANTER-APP"
-           target="_blank"
-           rel="noopener noreferrer">
-          GITHUB REPOSITORY
-        </a>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-</main>
-
-<footer>
-  <div class="container">
-
-    <div class="footer-brand">👑 DADA FANTER</div>
-
-    <div style="color:#00D9FF;font-size:12px;letter-spacing:3px;margin-top:7px">
-      OFFICIAL AI CREATIVE STUDIO
-    </div>
-
-    <div class="footer-links">
-      <a href="#home">Home</a>
-      <a href="#about">About</a>
-      <a href="#studio">AI Studio</a>
-      <a href="#download">Download</a>
-      <a href="privacy-policy.html">Privacy Policy</a>
-    </div>
-
-    <p>DREAM BIG... CREATE MORE...</p>
-    <p style="margin-top:10px">
-      © 2026 DADA FANTER. All Rights Reserved.
-    </p>
-
-  </div>
-</footer>
-
-<script>
-const menuToggle = document.getElementById("menuToggle");
-const mainMenu = document.getElementById("mainMenu");
-
-function closeMenu() {
-  mainMenu.classList.remove("open");
-  menuToggle.setAttribute("aria-expanded", "false");
-  menuToggle.setAttribute("aria-label", "Open navigation menu");
-  menuToggle.textContent = "☰";
-}
-
-menuToggle.addEventListener("click", function() {
-  const isOpen = mainMenu.classList.toggle("open");
-
-  menuToggle.setAttribute("aria-expanded", String(isOpen));
-  menuToggle.setAttribute(
-    "aria-label",
-    isOpen ? "Close navigation menu" : "Open navigation menu"
-  );
-
-  menuToggle.textContent = isOpen ? "✕" : "☰";
-});
-
-mainMenu.querySelectorAll("a").forEach(function(link) {
-  link.addEventListener("click", closeMenu);
-});
-
-document.addEventListener("click", function(event) {
-  if (
-    !mainMenu.contains(event.target) &&
-    !menuToggle.contains(event.target)
-  ) {
-    closeMenu();
-  }
-});
-
-document.addEventListener("keydown", function(event) {
-  if (event.key === "Escape") {
-    closeMenu();
-  }
-});
-
-window.addEventListener("resize", function() {
-  if (window.innerWidth > 760) {
-    clo
+        
