@@ -4,239 +4,439 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#061426">
+<meta name="theme-color" content="#080D18">
 
-<title>DADA FANTER – Official AI Prompt Studio APK Download</title>
-
-<meta name="description" content="Download DADA FANTER AI Prompt Studio for Android. Explore creative AI photo prompts, cinematic video prompts, Gemini and Google Flow ideas. Download free from GitHub or Appteka.">
-
-<meta name="keywords" content="DADA FANTER, DADA FANTER APK, DADA FANTER download, AI Prompt Studio, AI photo prompts, AI video prompts, Gemini prompts, Google Flow">
-
+<title>DADA FANTER – Official AI Creative Studio</title>
+<meta name="description" content="Welcome to DADA FANTER Official AI Creative Studio. Explore AI photo prompts, cinematic video prompts and creative tools for Android.">
+<meta name="keywords" content="DADA FANTER, Official DADA FANTER, AI Creative Studio, AI Photo Prompts, AI Video Prompts, Gemini Prompts, Google Flow">
 <meta name="robots" content="index, follow">
 
-<!-- GOOGLE WEBSITE IDENTITY -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "DADA FANTER",
-  "alternateName": "DADA FANTER AI Prompt Studio",
-  "url": "https://ulfatullah1688-wq.github.io/DADA-FANTER-APP/"
-}
-</script>
-
 <link rel="canonical" href="https://ulfatullah1688-wq.github.io/DADA-FANTER-APP/">
+<link rel="icon" href="DF-LOGO.png">
+<link rel="apple-touch-icon" href="DF-LOGO.png">
 
-<meta property="og:title" content="DADA FANTER – Official Android App">
-<meta property="og:description" content="Download DADA FANTER AI Prompt Studio. Explore creative AI photo and video prompts.">
+<meta property="og:title" content="DADA FANTER – Official AI Creative Studio">
+<meta property="og:description" content="Dream Big... Create More... Explore the world of AI creativity with DADA FANTER.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ulfatullah1688-wq.github.io/DADA-FANTER-APP/">
 <meta property="og:image" content="https://ulfatullah1688-wq.github.io/DADA-FANTER-APP/DF-LOGO.png">
 
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"DADA FANTER",
+  "alternateName":"DADA FANTER Official AI Creative Studio",
+  "url":"https://ulfatullah1688-wq.github.io/DADA-FANTER-APP/"
+}
+</script>
+
 <style>
-* {
-  box-sizing: border-box;
+:root {
+  --bg:#080D18;
+  --panel:#101B2D;
+  --cyan:#00D9FF;
+  --blue:#087BFF;
+  --gold:#E8BD62;
+  --white:#F4F8FF;
+  --muted:#9AAEC5;
 }
 
-html, body {
-  margin: 0;
-  min-height: 100%;
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html {
+  scroll-behavior:smooth;
+  scroll-padding-top:85px;
 }
 
 body {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 28px 6%;
-  color: #eef6ff;
-  font-family: Arial, Helvetica, sans-serif;
-  background: radial-gradient(
-    ellipse at 50% 38%,
-    #082b49 0%,
-    #061a30 46%,
-    #020918 100%
-  );
+  background:var(--bg);
+  color:var(--white);
+  font-family:Arial,Helvetica,sans-serif;
+  line-height:1.6;
+  overflow-x:hidden;
 }
 
-.panel {
-  width: 100%;
-  max-width: 610px;
-  padding: 45px 30px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  border: 1px solid #087c9c;
-  border-radius: 38px;
-  background: linear-gradient(
-    155deg,
-    rgba(7,34,58,.96),
-    rgba(3,17,35,.98) 70%,
-    rgba(2,13,29,.98)
-  );
-  box-shadow:
-    0 0 34px rgba(0,196,255,.13),
-    inset 0 0 28px rgba(0,175,235,.035);
+a {
+  color:inherit;
+  text-decoration:none;
 }
 
-.logo {
-  width: min(100%, 280px);
-  aspect-ratio: 1;
-  object-fit: contain;
-  display: block;
-  margin: 0 auto 20px;
+.container {
+  width:min(1120px,92%);
+  margin:auto;
+}
+
+header {
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:rgba(8,13,24,.94);
+  border-bottom:1px solid rgba(0,217,255,.16);
+  backdrop-filter:blur(16px);
+}
+
+.nav {
+  min-height:76px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:20px;
+  font-weight:900;
+  letter-spacing:1px;
+}
+
+.brand img {
+  width:43px;
+  height:43px;
+  object-fit:contain;
+}
+
+.brand span {
+  color:var(--gold);
+}
+
+.menu {
+  display:flex;
+  align-items:center;
+  gap:24px;
+}
+
+.menu a {
+  color:#B9C9DC;
+  font-size:14px;
+  transition:.2s;
+}
+
+.menu a:hover {
+  color:var(--cyan);
+}
+
+.menu .nav-download {
+  padding:10px 16px;
+  border-radius:25px;
+  background:linear-gradient(100deg,var(--cyan),var(--blue));
+  color:#001322;
+  font-weight:bold;
+}
+
+.hero {
+  min-height:650px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:90px 0;
+  position:relative;
+  background:
+    radial-gradient(ellipse at 50% 35%,rgba(0,150,220,.18),transparent 58%),
+    linear-gradient(180deg,#0B1729,#080D18);
+}
+
+.hero-content {
+  max-width:850px;
+}
+
+.hero-logo {
+  width:175px;
+  height:175px;
+  object-fit:contain;
+  margin-bottom:18px;
+  filter:drop-shadow(0 0 24px rgba(232,189,98,.2));
+}
+
+.eyebrow {
+  color:var(--gold);
+  font-size:13px;
+  letter-spacing:5px;
+  font-weight:bold;
+  margin-bottom:15px;
 }
 
 h1 {
-  font-size: clamp(30px, 7.4vw, 48px);
-  font-weight: 700;
-  letter-spacing: 1px;
-  margin: 0 0 10px;
+  font-size:clamp(38px,8vw,76px);
+  line-height:1.12;
+  letter-spacing:2px;
+  font-weight:900;
 }
 
-.sub {
-  margin: 0 0 30px;
-  color: #00d9ff;
-  font-size: clamp(14px, 3.2vw, 20px);
-  font-weight: 700;
-  letter-spacing: 4px;
+.gradient-text {
+  background:linear-gradient(100deg,#00E5FF,#6AA8FF,#E8BD62);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
 }
 
-.version {
-  display: inline-block;
-  margin: 0 0 30px;
-  padding: 13px 26px;
-  border: 1px solid #087e9f;
-  border-radius: 40px;
-  color: #b9efff;
-  font-size: 18px;
-  font-weight: 700;
-  background: rgba(0,119,160,.10);
+.hero-subtitle {
+  color:var(--cyan);
+  font-size:clamp(14px,3vw,21px);
+  letter-spacing:5px;
+  font-weight:bold;
+  margin:17px 0;
 }
 
-.desc {
-  margin: 0 0 35px;
-  color: #9eb5ce;
-  font-size: 18px;
-  line-height: 1.7;
+.hero-description {
+  color:var(--muted);
+  max-width:650px;
+  margin:20px auto 30px;
+  font-size:17px;
 }
 
-.download {
-  width: 100%;
-  min-height: 76px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 13px;
-  padding: 18px 12px;
-  border-radius: 20px;
-  text-decoration: none;
-  font-size: clamp(17px, 4vw, 23px);
-  font-weight: 700;
-  transition: transform .2s, box-shadow .2s;
+.buttons {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:14px;
 }
 
-.download svg {
-  width: 26px;
-  height: 26px;
-  flex: none;
+.btn {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:52px;
+  padding:14px 24px;
+  border-radius:12px;
+  font-weight:bold;
+  font-size:15px;
+  transition:.2s;
+  border:1px solid transparent;
 }
 
-.download.github {
-  margin-bottom: 15px;
-  color: #001426;
-  background: linear-gradient(100deg, #05d4e8, #078bff);
-  box-shadow: 0 0 30px rgba(0,181,255,.24);
+.btn:hover {
+  transform:translateY(-3px);
 }
 
-.download.github svg {
-  fill: #001426;
+.btn-primary {
+  color:#001322;
+  background:linear-gradient(100deg,var(--cyan),var(--blue));
+  box-shadow:0 8px 30px rgba(0,180,255,.18);
 }
 
-.download.appteka {
-  color: #00d9ff;
-  background: rgba(0,119,160,.08);
-  border: 2px solid #078bff;
+.btn-outline {
+  color:var(--cyan);
+  border-color:var(--cyan);
+  background:rgba(0,217,255,.05);
 }
 
-.download.appteka svg {
-  fill: #00d9ff;
+.section {
+  padding:85px 0;
 }
 
-.download:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 0 35px rgba(0,181,255,.35);
+.section-heading {
+  text-align:center;
+  margin-bottom:45px;
 }
 
-.download:active {
-  transform: scale(.985);
+.section-heading .eyebrow {
+  margin-bottom:8px;
 }
 
-.meta {
-  margin: 25px 0 0;
-  color: #718ba8;
-  font-size: 15px;
-  line-height: 1.7;
+.section-heading h2 {
+  font-size:clamp(27px,5vw,42px);
+  margin-bottom:12px;
 }
 
-.footer {
-  margin-top: 42px;
-  color: #718ba8;
-  font-size: 15px;
-  letter-spacing: 2px;
-  line-height: 1.7;
+.section-heading p {
+  color:var(--muted);
+  max-width:650px;
+  margin:auto;
 }
 
-@media(max-width:480px) {
-  body {
-    padding: 24px 5%;
+.about-box {
+  max-width:850px;
+  margin:auto;
+  padding:35px;
+  border:1px solid rgba(0,217,255,.18);
+  border-radius:22px;
+  background:linear-gradient(145deg,#101F34,#0B1424);
+  text-align:center;
+}
+
+.about-box p {
+  color:var(--muted);
+  font-size:17px;
+}
+
+.gold {
+  color:var(--gold);
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+
+.feature {
+  padding:28px 23px;
+  background:linear-gradient(145deg,#12233A,#0D1728);
+  border:1px solid rgba(0,217,255,.15);
+  border-radius:18px;
+  transition:.25s;
+}
+
+.feature:hover {
+  transform:translateY(-5px);
+  border-color:var(--cyan);
+  box-shadow:0 12px 35px rgba(0,180,255,.09);
+}
+
+.feature-icon {
+  font-size:34px;
+  margin-bottom:16px;
+}
+
+.feature h3 {
+  font-size:20px;
+  margin-bottom:10px;
+}
+
+.feature p {
+  color:var(--muted);
+  font-size:14px;
+}
+
+.studio {
+  background:linear-gradient(180deg,#080D18,#0B192B,#080D18);
+}
+
+.download-box {
+  max-width:800px;
+  margin:auto;
+  padding:42px 25px;
+  text-align:center;
+  border:1px solid rgba(232,189,98,.4);
+  border-radius:25px;
+  background:
+    radial-gradient(circle at 50% 0%,rgba(0,217,255,.12),transparent 65%),
+    #101B2D;
+}
+
+.download-box h2 {
+  font-size:clamp(27px,5vw,40px);
+  margin-bottom:12px;
+}
+
+.download-box p {
+  color:var(--muted);
+  margin-bottom:25px;
+}
+
+.download-note {
+  margin-top:20px;
+  color:#8198B3;
+  font-size:13px;
+}
+
+.contact-box {
+  text-align:center;
+  padding:30px;
+  border-radius:20px;
+  background:#101B2D;
+  border:1px solid rgba(0,217,255,.16);
+}
+
+.contact-box p {
+  color:var(--muted);
+  margin:10px 0 20px;
+}
+
+footer {
+  border-top:1px solid rgba(0,217,255,.15);
+  padding:35px 0;
+  text-align:center;
+  background:#060A12;
+}
+
+.footer-brand {
+  color:var(--gold);
+  font-size:21px;
+  font-weight:900;
+  letter-spacing:2px;
+}
+
+.footer-links {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:22px;
+  margin:18px 0;
+}
+
+.footer-links a {
+  color:#9AAEC5;
+  font-size:14px;
+}
+
+footer p {
+  color:#647B96;
+  font-size:13px;
+}
+
+@media(max-width:760px) {
+  .nav {
+    flex-direction:column;
+    padding:13px 0;
   }
 
-  .panel {
-    padding: 35px 22px;
-    border-radius: 30px;
+  .menu {
+    width:100%;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:13px 18px;
   }
 
-  .logo {
-    width: min(100%, 240px);
-    margin-bottom: 18px;
+  .menu a {
+    font-size:12px;
   }
 
-  h1 {
-    font-size: 32px;
+  .menu .nav-download {
+    padding:7px 12px;
   }
 
-  .sub {
-    letter-spacing: 3px;
-    margin-bottom: 26px;
+  .hero {
+    min-height:570px;
+    padding:65px 0;
   }
 
-  .version {
-    font-size: 16px;
-    padding: 12px 22px;
-    margin-bottom: 24px;
+  .hero-logo {
+    width:145px;
+    height:145px;
   }
 
-  .desc {
-    font-size: 16px;
-    margin-bottom: 30px;
+  .hero-description {
+    font-size:15px;
   }
 
-  .download {
-    min-height: 70px;
-    border-radius: 18px;
-    gap: 10px;
+  .grid {
+    grid-template-columns:1fr;
   }
 
-  .meta {
-    font-size: 14px;
-    margin-top: 22px;
+  .section {
+    padding:65px 0;
   }
 
-  .footer {
-    font-size: 14px;
-    padding-top: 35px;
+  .about-box {
+    padding:25px 20px;
+  }
+
+  .download-box {
+    padding:32px 18px;
+  }
+
+  .btn {
+    width:100%;
   }
 }
 </style>
@@ -244,71 +444,249 @@ h1 {
 
 <body>
 
-<main class="panel">
+<header>
+  <div class="container nav">
+    <a class="brand" href="#home">
+      <img src="DF-LOGO.png" alt="DADA FANTER Crown Logo">
+      DADA <span>FANTER</span>
+    </a>
 
-  <img
-    class="logo"
-    src="DF-LOGO.png"
-    alt="DADA FANTER Golden Crown Logo"
-  >
-
-  <h1>DADA FANTER</h1>
-
-  <p class="sub">AI PROMPT STUDIO</p>
-
-  <div class="version">👑 VERSION 8.0</div>
-
-  <p class="desc">
-    ✨ Explore amazing AI photo prompts and cinematic video ideas.
-    <br><br>
-    🎨 Create stunning images and videos with your favourite AI tools.
-    <br><br>
-    🤖 Use creative prompts with Google Gemini and Google Flow.
-    <br><br>
-    📋 Copy your favourite prompts with one tap.
-    <br><br>
-    🚀 Dream Big... Create More...
-  </p>
-
-  <!-- GITHUB DOWNLOAD BUTTON -->
-  <a
-    class="download github"
-    href="https://github.com/ulfatullah1688-wq/DADA-FANTER-APP/releases/latest/download/DADAFANTER.7.apk"
-  >
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M5 20h14v-2H5v2zm7-18v10.17l3.59-3.58L17 10l-5 5-5-5 1.41-1.41L11 12.17V2h1z"/>
-    </svg>
-    DOWNLOAD FROM GITHUB
-  </a>
-
-  <!-- APPTEKA DOWNLOAD BUTTON -->
-  <a
-    class="download appteka"
-    href="https://appteka.store/app/18ar344265"
-    target="_blank"
-    rel="noopener noreferrer"
-  >
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M5 20h14v-2H5v2zm7-18v10.17l3.59-3.58L17 10l-5 5-5-5 1.41-1.41L11 12.17V2h1z"/>
-    </svg>
-    DOWNLOAD FROM APPTEKA
-  </a>
-
-  <p class="meta">
-    📱 Android Application · Version 8.0
-    <br>
-    Free Download · Two Download Sources
-  </p>
-
-  <div class="footer">
-    👑 DADA FANTER
-    <br><br>
-    DREAM BIG... CREATE MORE...
-    <br><br>
-    Official DADA FANTER Website
+    <nav class="menu" aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#studio">AI Studio</a>
+      <a href="#features">Features</a>
+      <a href="#contact">Contact</a>
+      <a class="nav-download" href="#download">Download</a>
+    </nav>
   </div>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+  <div class="container hero-content">
+
+    <img class="hero-logo" src="DF-LOGO.png"
+         alt="DADA FANTER Golden Crown Logo">
+
+    <div class="eyebrow">WELCOME TO THE OFFICIAL WEBSITE</div>
+
+    <h1>DADA <span class="gradient-text">FANTER</span></h1>
+
+    <div class="hero-subtitle">OFFICIAL AI CREATIVE STUDIO</div>
+
+    <p class="hero-description">
+      Discover a world of creative possibilities with AI photo prompts,
+      cinematic video ideas and your favourite AI creative tools.
+    </p>
+
+    <div class="buttons">
+      <a class="btn btn-primary" href="#download">EXPLORE THE APP ↓</a>
+      <a class="btn btn-outline" href="#about">DISCOVER DADA FANTER</a>
+    </div>
+
+    <p class="gold" style="margin-top:30px;font-weight:bold;letter-spacing:3px">
+      DREAM BIG... CREATE MORE...
+    </p>
+
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="container">
+
+    <div class="section-heading">
+      <div class="eyebrow">OUR BRAND</div>
+      <h2>About <span class="gradient-text">DADA FANTER</span></h2>
+      <p>Creativity, imagination and AI — together in one place.</p>
+    </div>
+
+    <div class="about-box">
+      <p>
+        <strong class="gold">DADA FANTER</strong> is an AI creative
+        prompt studio for Android users. It brings together creative
+        photo prompts, cinematic video prompt ideas and convenient
+        prompt tools to help users explore their imagination.
+        <br><br>
+        Discover ideas, copy prompts and explore creative possibilities
+        with compatible AI platforms.
+        <br><br>
+        <strong class="gold">Dream Big... Create More...</strong>
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<section class="section studio" id="studio">
+  <div class="container">
+
+    <div class="section-heading">
+      <div class="eyebrow">CREATE WITHOUT LIMITS</div>
+      <h2>Explore Our <span class="gradient-text">AI Studio</span></h2>
+      <p>Find creative inspiration for your next AI project.</p>
+    </div>
+
+    <div class="grid">
+
+      <article class="feature">
+        <div class="feature-icon">🎨</div>
+        <h3>AI Photo Prompts</h3>
+        <p>Explore creative image prompt ideas for portraits,
+        artistic concepts and visual inspiration.</p>
+      </article>
+
+      <article class="feature">
+        <div class="feature-icon">🎬</div>
+        <h3>Cinematic Video Prompts</h3>
+        <p>Discover cinematic concepts and video prompt ideas
+        for creative AI projects.</p>
+      </article>
+
+      <article class="feature">
+        <div class="feature-icon">🤖</div>
+        <h3>AI Tool Inspiration</h3>
+        <p>Explore prompts designed for compatible AI tools
+        such as Google Gemini and Google Flow.</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="section" id="features">
+  <div class="container">
+
+    <div class="section-heading">
+      <div class="eyebrow">WHY DADA FANTER</div>
+      <h2>Creative <span class="gradient-text">Features</span></h2>
+      <p>Useful features designed to make prompt exploration simple.</p>
+    </div>
+
+    <div class="grid">
+
+      <article class="feature">
+        <div class="feature-icon">📋</div>
+        <h3>One-Tap Copy</h3>
+        <p>Copy your favourite prompts conveniently.</p>
+      </article>
+
+      <article class="feature">
+        <div class="feature-icon">⭐</div>
+        <h3>Favourite Prompts</h3>
+        <p>Keep track of prompts you want to explore again.</p>
+      </article>
+
+      <article class="feature">
+        <div class="feature-icon">📱</div>
+        <h3>Android Experience</h3>
+        <p>Explore the DADA FANTER prompt studio on Android.</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="section studio" id="download">
+  <div class="container">
+
+    <div class="download-box">
+      <div class="eyebrow">GET STARTED TODAY</div>
+
+      <h2>Discover <span class="gradient-text">DADA FANTER</span></h2>
+
+      <p>
+        Get the Android application and explore your creative
+        possibilities with DADA FANTER.
+      </p>
+
+      <div class="buttons">
+
+        <a class="btn btn-primary"
+           href="https://github.com/ulfatullah1688-wq/DADA-FANTER-APP/releases/latest/download/DADAFANTER.7.apk">
+          ↓ DOWNLOAD FROM GITHUB
+        </a>
+
+        <a class="btn btn-outline"
+           href="https://appteka.store/app/18ar344265"
+           target="_blank"
+           rel="noopener noreferrer">
+          ↓ DOWNLOAD FROM APPTEKA
+        </a>
+
+      </div>
+
+      <div class="download-note">
+        Android Application · Free Download · Two Download Sources
+        <br>
+        Always check the version and source before installing.
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="container">
+
+    <div class="section-heading">
+      <div class="eyebrow">GET IN TOUCH</div>
+      <h2>Official <span class="gradient-text">Information</span></h2>
+      <p>Find official DADA FANTER information and policies.</p>
+    </div>
+
+    <div class="contact-box">
+      <h3>DADA FANTER Official Website</h3>
+      <p>
+        For app information, updates and privacy details,
+        visit our official pages.
+      </p>
+
+      <div class="buttons">
+        <a class="btn btn-outline"
+           href="privacy-policy.html">
+          PRIVACY POLICY
+        </a>
+
+        <a class="btn btn-primary"
+           href="https://github.com/ulfatullah1688-wq/DADA-FANTER-APP"
+           target="_blank"
+           rel="noopener noreferrer">
+          GITHUB REPOSITORY
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
 
 </main>
+
+<footer>
+  <div class="container">
+
+    <div class="footer-brand">👑 DADA FANTER</div>
+
+    <div style="color:#00D9FF;font-size:12px;letter-spacing:3px;margin-top:7px">
+      OFFICIAL AI CREATIVE STUDIO
+    </div>
+
+    <div class="footer-links">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#studio">AI Studio</a>
+      <a href="#download">Download</a>
+      <a href="privacy-policy.html">Privacy Policy</a>
+    </div>
+
+    <p>DREAM BIG... CREATE MORE...</p>
+    <p style="margin-top:10px">
+      © 2026 DADA FANTER. All Rights Reserved.
+    </p>
+
+  </div>
+</footer>
 
 </body>
 </html>
