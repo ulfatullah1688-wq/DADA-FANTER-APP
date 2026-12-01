@@ -32,30 +32,22 @@
 </script>
 
 <script>
-/* Fast loader: hide shortly after the page structure is ready.
-   It does not wait for every image or external asset to finish loading. */
+/* Loader is hidden by both JavaScript and CSS fallback. */
 (function () {
-  function startLoaderTimer() {
+  function hideLoader() {
     var loader = document.getElementById("df-loader");
     if (!loader) return;
-
-    window.setTimeout(function () {
-      loader.classList.add("df-loader-hidden");
-      loader.setAttribute("aria-hidden", "true");
-    }, 1400);
-
-    /* Safety fallback: never keep the overlay on screen beyond 2 seconds. */
-    window.setTimeout(function () {
-      loader.classList.add("df-loader-hidden");
-      loader.setAttribute("aria-hidden", "true");
-    }, 1900);
+    loader.classList.add("df-loader-hidden");
+    loader.setAttribute("aria-hidden", "true");
   }
-
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", startLoaderTimer, { once: true });
+    document.addEventListener("DOMContentLoaded", function () {
+      window.setTimeout(hideLoader, 900);
+    }, { once: true });
   } else {
-    startLoaderTimer();
+    window.setTimeout(hideLoader, 900);
   }
+  window.setTimeout(hideLoader, 1800);
 })();
 </script>
 
@@ -553,12 +545,13 @@ footer p {
     #080D18;
   opacity:1;
   visibility:visible;
-  transition:opacity .25s ease, visibility .25s ease;
+  animation:df-loader-emergency-hide 1.8s ease forwards;
 }
 #df-loader.df-loader-hidden {
   opacity:0;
   visibility:hidden;
   pointer-events:none;
+  animation:none;
 }
 #df-loader img {
   width:118px;
@@ -607,6 +600,11 @@ footer p {
   letter-spacing:2px;
   text-align:center;
 }
+@keyframes df-loader-emergency-hide {
+  0%, 88% { opacity:1; visibility:visible; }
+  100% { opacity:0; visibility:hidden; }
+}
+
 @keyframes df-logo-float {
   0%,100% { transform:translateY(0) scale(1); }
   50% { transform:translateY(-7px) scale(1.035); }
@@ -936,4 +934,11 @@ document.addEventListener("click", function(event) {
 });
 
 document.addEventListener("keydown", function(event) {
-  if (event.key === "Esc
+  if (event.key === "Escape") {
+    closeMenu();
+  }
+});
+
+window.addEventListener("resize", function() {
+  if (window.innerWidth > 760) {
+    clo
