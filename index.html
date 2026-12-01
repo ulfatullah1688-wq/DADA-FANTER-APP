@@ -29,6 +29,33 @@
   "alternateName":"DADA FANTER Official AI Creative Studio",
   "url":"https://ulfatullah1688-wq.github.io/DADA-FANTER-APP/"
 }
+
+/* Premium loading screen: hide after page assets finish loading.
+   A fallback prevents the loader from remaining visible indefinitely. */
+(function () {
+  var loader = document.getElementById("df-loader");
+  if (!loader) return;
+
+  var hasHidden = false;
+
+  function hideLoader() {
+    if (hasHidden) return;
+    hasHidden = true;
+    window.setTimeout(function () {
+      loader.classList.add("df-loader-hidden");
+      loader.setAttribute("aria-hidden", "true");
+    }, 1100);
+  }
+
+  if (document.readyState === "complete") {
+    hideLoader();
+  } else {
+    window.addEventListener("load", hideLoader, { once: true });
+  }
+
+  window.setTimeout(hideLoader, 4000);
+})();
+
 </script>
 
 <style>
@@ -506,10 +533,114 @@ footer p {
     display:flex !important;
   }
 }
+
+
+/* DADA FANTER Premium Page Loader */
+#df-loader {
+  position:fixed;
+  inset:0;
+  z-index:99999;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  gap:14px;
+  padding:24px;
+  background:
+    radial-gradient(circle at 50% 42%,rgba(0,217,255,.15),transparent 34%),
+    radial-gradient(circle at 50% 55%,rgba(232,189,98,.08),transparent 48%),
+    #080D18;
+  opacity:1;
+  visibility:visible;
+  transition:opacity .55s ease, visibility .55s ease;
+}
+#df-loader.df-loader-hidden {
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+}
+#df-loader img {
+  width:118px;
+  height:118px;
+  object-fit:contain;
+  filter:drop-shadow(0 0 14px rgba(232,189,98,.55))
+         drop-shadow(0 0 28px rgba(0,217,255,.22));
+  animation:df-logo-float 1.8s ease-in-out infinite;
+}
+#df-loader .df-loader-title {
+  color:#F4F8FF;
+  font-size:clamp(22px,5vw,30px);
+  font-weight:900;
+  letter-spacing:3px;
+  text-align:center;
+}
+#df-loader .df-loader-title span {
+  color:#E8BD62;
+}
+#df-loader .df-loader-subtitle {
+  color:#00D9FF;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:3px;
+  text-align:center;
+}
+#df-loader .df-loader-track {
+  width:min(190px,65vw);
+  height:3px;
+  margin-top:9px;
+  overflow:hidden;
+  border-radius:10px;
+  background:rgba(255,255,255,.12);
+}
+#df-loader .df-loader-progress {
+  width:40%;
+  height:100%;
+  border-radius:10px;
+  background:linear-gradient(90deg,#00D9FF,#E8BD62);
+  box-shadow:0 0 12px rgba(0,217,255,.7);
+  animation:df-loader-progress 1.15s ease-in-out infinite;
+}
+#df-loader .df-loader-tagline {
+  color:#9AAEC5;
+  font-size:10px;
+  letter-spacing:2px;
+  text-align:center;
+}
+@keyframes df-logo-float {
+  0%,100% { transform:translateY(0) scale(1); }
+  50% { transform:translateY(-7px) scale(1.035); }
+}
+@keyframes df-loader-progress {
+  0% { transform:translateX(-110%); }
+  100% { transform:translateX(270%); }
+}
+@media(prefers-reduced-motion:reduce) {
+  #df-loader img,
+  #df-loader .df-loader-progress {
+    animation:none;
+  }
+  #df-loader {
+    transition:none;
+  }
+}
+
 </style>
 </head>
 
 <body>
+
+
+<!-- DADA FANTER Premium Loading Screen -->
+<div id="df-loader" role="status" aria-live="polite" aria-label="Loading DADA FANTER">
+  <img src="DF-LOGO.png" alt="DADA FANTER Golden Crown Logo">
+  <div class="df-loader-title">DADA <span>FANTER</span></div>
+  <div class="df-loader-subtitle">OFFICIAL AI CREATIVE STUDIO</div>
+  <div class="df-loader-track" aria-hidden="true">
+    <div class="df-loader-progress"></div>
+  </div>
+  <div class="df-loader-tagline">DREAM BIG... CREATE MORE...</div>
+</div>
+
 
 <header>
   <div class="container nav">
@@ -817,4 +948,4 @@ window.addEventListener("resize", function() {
 </script>
 
 </body>
-</html>
+  </html>
