@@ -911,7 +911,7 @@ footer p {
       <div class="buttons">
 
         <a class="btn btn-primary" id="github-latest-download"
-           href="https://github.com/ulfatullah1688-wq/DADA-FANTER-APP/releases/latest/download/DADAFANTER.11.apk">
+           href="https://github.com/ulfatullah1688-wq/DADA-FANTER-APP/releases/latest/download/app-release.apk">
           ↓ DOWNLOAD LATEST APK FROM GITHUB
         </a>
 
@@ -933,6 +933,8 @@ footer p {
 
       <div class="download-note">
         Android Application · Free Download · Three Download Sources
+        <br>
+        Latest GitHub version: <strong id="github-latest-version">Checking...</strong>
         <br>
         Always check the version and source before installing.
       </div>
@@ -1111,29 +1113,60 @@ footer p {
 
 <script>
 (function () {
+  "use strict";
+
   var button = document.getElementById("github-latest-download");
+  var versionLabel = document.getElementById("github-latest-version");
+
+  // Stable GitHub URL: keep this exact APK asset name in every new release.
+  var fallbackUrl =
+    "https://github.com/ulfatullah1688-wq/DADA-FANTER-APP/releases/latest/download/app-release.apk";
+
   if (!button) return;
 
-  var fallbackUrl = "https://github.com/ulfatullah1688-wq/DADA-FANTER-APP/releases/latest/download/DADAFANTER.11.apk";
+  // This works immediately, even if GitHub's API is temporarily unavailable.
   button.href = fallbackUrl;
 
-  fetch("https://api.github.com/repos/ulfatullah1688-wq/DADA-FANTER-APP/releases/latest", {
-    headers: { "Accept": "application/vnd.github+json" }
-  })
+  fetch(
+    "https://api.github.com/repos/ulfatullah1688-wq/DADA-FANTER-APP/releases/latest",
+    {
+      cache: "no-store",
+      headers: { "Accept": "application/vnd.github+json" }
+    }
+  )
     .then(function (response) {
-      if (!response.ok) throw new Error("GitHub release lookup unavailable");
+      if (!response.ok) {
+        throw new Error("Latest release information is unavailable");
+      }
       return response.json();
     })
     .then(function (release) {
-      var apk = (release.assets || []).find(function (asset) {
-        return asset.name && asset.name.toLowerCase().endsWith(".apk");
+      var assets = Array.isArray(release.assets) ? release.assets : [];
+
+      // Use only the agreed asset name, not an older APK left in the release.
+      var apk = assets.find(function (asset) {
+        return asset.name &&
+          asset.name.toLowerCase() === "app-release.apk";
       });
-      if (apk && apk.browser_download_url) {
-        button.href = apk.browser_download_url;
+
+      if (!apk) {
+        throw new Error("app-release.apk was not found in the latest release");
+      }
+
+      // Prefer GitHub's exact asset URL; stable fallback remains available.
+      button.href = apk.browser_download_url || fallbackUrl;
+
+      if (versionLabel) {
+        var version = release.tag_name || release.name || "Latest";
+        versionLabel.textContent = version.replace(/^v/i, "");
       }
     })
     .catch(function () {
+      // Do not break the download button if the API is rate-limited.
       button.href = fallbackUrl;
+      if (versionLabel) {
+        versionLabel.textContent = "Latest release";
+      }
     });
 })();
 </script>
