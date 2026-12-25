@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#061426">
-<meta name="description" content="Download the official DADA FANTER Android app, version 7.9.">
+<meta name="description" content="Download the latest official DADA FANTER Android app.">
 <title>DADA FANTER — Official Download</title>
 
 <style>
@@ -104,6 +104,11 @@ h1{
   color:#718ba8;
   font-size:15px;
 }
+.status{
+  margin-top:14px;
+  color:#00d9a5;
+  font-size:14px;
+}
 .footer{
   margin-top:42px;
   color:#718ba8;
@@ -124,6 +129,7 @@ h1{
 }
 </style>
 </head>
+
 <body>
 <main class="panel">
 
@@ -132,7 +138,7 @@ h1{
   <h1>DADA FANTER</h1>
   <p class="sub">AI PROMPT STUDIO</p>
 
-  <div class="version">👑 VERSION 7.9</div>
+  <div class="version" id="version">👑 LATEST VERSION</div>
 
   <p class="desc">
     ✨ Explore amazing AI photo prompts and cinematic video ideas.
@@ -145,14 +151,16 @@ h1{
   </p>
 
   <a class="download"
-     href="https://github.com/ulfatullah1688-wq/DADA-FANTER-APP/releases/download/v7.9/DADAFANTER.5.apk">
+     id="downloadButton"
+     href="https://github.com/ulfatullah1688-wq/DADA-FANTER-APP/releases/latest/download/app-release.apk">
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <path d="M5 20h14v-2H5v2zm7-18v10.17l3.59-3.58L17 10l-5 5-5-5 1.41-1.41L11 12.17V2h1z"/>
     </svg>
     DOWNLOAD APK
   </a>
 
-  <p class="meta">📱 Android Application · 8.52 MB</p>
+  <p class="meta" id="fileInfo">📱 Android Application · Latest APK</p>
+  <p class="status" id="status">Checking latest release...</p>
 
   <div class="footer">
     👑 DADA FANTER
@@ -161,5 +169,58 @@ h1{
   </div>
 
 </main>
+
+<script>
+const releaseAPI =
+  "https://api.github.com/repos/ulfatullah1688-wq/DADA-FANTER-APP/releases/latest";
+
+const fallbackDownload =
+  "https://github.com/ulfatullah1688-wq/DADA-FANTER-APP/releases/latest/download/app-release.apk";
+
+async function loadLatestRelease(){
+  const button = document.getElementById("downloadButton");
+  const version = document.getElementById("version");
+  const fileInfo = document.getElementById("fileInfo");
+  const status = document.getElementById("status");
+
+  button.href = fallbackDownload;
+
+  try{
+    const response = await fetch(releaseAPI, {
+      cache:"no-store",
+      headers:{"Accept":"application/vnd.github+json"}
+    });
+
+    if(!response.ok) throw new Error("Release information unavailable");
+
+    const release = await response.json();
+
+    const apk = release.assets.find(asset =>
+      asset.name.toLowerCase() === "app-release.apk"
+    );
+
+    if(!apk) throw new Error("APK asset not found");
+
+    button.href = fallbackDownload;
+
+    const tag = release.tag_name || "Latest";
+    version.textContent = "👑 VERSION " + tag.replace(/^v/i,"");
+
+    const sizeMB = (apk.size / (1024 * 1024)).toFixed(2);
+    fileInfo.textContent =
+      "📱 Android Application · " + sizeMB + " MB";
+
+    status.textContent = "✓ Latest APK is ready to download";
+
+  }catch(error){
+    version.textContent = "👑 LATEST VERSION";
+    fileInfo.textContent = "📱 Android Application · Latest APK";
+    status.textContent = "✓ Download latest APK from GitHub";
+  }
+}
+
+loadLatestRelease();
+</script>
+
 </body>
 </html>
